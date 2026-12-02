@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pequeñas Tentaciones | Administración</title>
+<style>
+:root{--rosa:#e9a9b8;--rosa-claro:#fff0f3;--crema:#fffaf3;--cafe:#68483e;--oscuro:#49332d;--sombra:0 5px 18px #68483e18}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:var(--crema);color:var(--cafe)}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer;border:0;border-radius:10px;padding:11px 15px;background:var(--cafe);color:white}
+button:hover{opacity:.88}
+.layout{display:flex;min-height:100vh}
+.sidebar{width:245px;background:var(--oscuro);color:white;padding:20px 14px;flex-shrink:0}
+.logo{text-align:center;padding:10px 5px 22px}.logo .cake{font-size:40px}
+.logo h2{font-family:Georgia,serif;margin:8px 0;color:white}.logo small{color:#f4d9dc}
+.menu button{display:block;width:100%;text-align:left;background:transparent;color:white;margin:4px 0;padding:11px;font-size:13px}
+.menu button.active,.menu button:hover{background:#ffffff25}
+.main{flex:1;min-width:0;padding:24px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:22px}
+.topbar h1{font-family:Georgia,serif;margin:0;color:var(--oscuro)}
+.page{display:none}.page.active{display:block}
+.welcome{background:linear-gradient(120deg,#f8dce2,#fff0e2);padding:27px;border-radius:18px;margin-bottom:20px}
+.welcome h2{font-family:Georgia,serif;font-size:27px;margin:0 0 10px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin:18px 0}
+.card,.panel{background:white;border-radius:15px;padding:19px;box-shadow:var(--sombra);margin-bottom:17px}
+.card .number{font-size:28px;font-weight:bold;color:#bd7186;margin-top:9px}.card .emoji{font-size:27px}
+h2,h3{color:var(--oscuro)}h2{font-family:Georgia,serif}.section-title{margin:0 0 15px}
+.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:13px}
+label{display:block;font-weight:bold;font-size:13px;margin:0 0 6px}
+input,select,textarea{width:100%;padding:11px;border:1px solid #ead6d5;border-radius:9px;background:#fffdfb;color:var(--cafe)}
+textarea{min-height:85px;resize:vertical}.field{margin-bottom:13px}
+.hint{font-size:13px;color:#866d65;line-height:1.6;background:#fff4f5;padding:13px;border-radius:10px}
+.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:540px}
+th,td{text-align:left;padding:11px;border-bottom:1px solid #f0e5e1;font-size:13px}
+th{background:#fff0f3;color:var(--oscuro)}
+.small-btn{padding:7px 10px;font-size:12px;margin:2px}.danger{background:#a94c54}.success{background:#68866a}
+.empty{text-align:center;color:#987e76;padding:20px}
+.product-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:13px}
+.product{background:#fff7f6;border-radius:13px;padding:15px;text-align:center}
+.product .emoji{font-size:35px}.product h3{font-size:16px;margin:8px 0}.product p{font-size:13px;color:#856d65}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px}
+.step{padding:14px;background:#fff3f3;border-radius:12px;text-align:center}.step b{display:block;margin:7px 0}
+.diagram{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:9px;margin:15px 0}
+.node{background:#fff0f3;border:1px solid #e9c6ce;border-radius:12px;padding:13px;text-align:center;min-width:125px}
+.arrow{font-size:22px;color:#bd7186}
+.info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.info{padding:15px;background:#fff7f6;border-radius:12px}.info h3{margin-top:0}
+audio{width:100%;margin-top:12px}
+footer{text-align:center;color:#987e76;font-size:12px;padding:20px}
+@media(max-width:760px){.layout{display:block}.sidebar{width:100%;padding:10px}.logo{padding:4px}.logo .cake{font-size:28px}.menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px}.menu button{font-size:11px;padding:9px}.main{padding:14px}}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar">
+ <div class="logo"><div class="cake">🧁</div><h2>Pequeñas Tentaciones</h2><small>Un dulce momento</small></div>
+ <nav class="menu">
+  <button class="active" data-page="inicio">🏠 Inicio</button>
+  <button data-page="clientes">👩‍🍳 Clientes</button>
+  <button data-page="productos">🍰 Productos</button>
+  <button data-page="pedidos">📝 Pedidos</button>
+  <button data-page="entregas">🚚 Entregas</button>
+  <button data-page="proceso">⚙️ Proceso productivo</button>
+  <button data-page="produccion">📋 Producción</button>
+  <button data-page="redes">🌐 Servicios de red</button>
+  <button data-page="audio">🎧 Audio / entrevista</button>
+  <button data-page="juegos">🎮 Zona divertida</button>
+  <button data-page="reportes">📊 Reportes</button>
+  <button data-page="conclusiones">💗 Análisis y conclusiones</button>
+ </nav>
+</aside>
+<main class="main">
+<div class="topbar"><h1>Panel de administración</h1><span id="fecha"></span></div>
+
+<section class="page active" id="inicio">
+ <div class="welcome">
+  <h2>¡Bienvenida a Pequeñas Tentaciones! 💗</h2>
+  <p>Administra tus clientes, pedidos, productos y producción desde un solo lugar.</p>
+  <p>En Pequeñas Tentaciones elaboramos postres con dedicación, creatividad y mucho cariño.</p>
+  <b>“Cada postre está hecho con un poquito de amor”.</b>
+ </div>
+<div class="cards">
+  <div class="card"><div class="emoji">👩‍🍳</div>Clientes<div class="number" id="totalClientes">0</div></div>
+  <div class="card"><div class="emoji">📝</div>Pedidos<div class="number" id="totalPedidos">0</div></div>
+  <div class="card"><div class="emoji">🍰</div>Productos<div class="number" id="totalProductos">7</div></div>
+  <div class="card"><div class="emoji">🚚</div>Pendientes<div class="number" id="totalPendientes">0</div></div>
+ </div>
+ <div class="panel"><h2>Acerca del sistema</h2><p>Este sistema web apoya la administración de Pequeñas Tentaciones. Permite registrar clientes, organizar pedidos, consultar productos y llevar un control básico de producción.</p><p>Su propósito es facilitar las actividades del negocio, reducir errores en los registros y mejorar la organización de los pedidos.</p></div>
+</section>
+
+<section class="page" id="clientes">
+ <h2 class="section-title">👩‍🍳 Registro de clientes</h2>
+ <div class="panel"><form id="formCliente"><div class="form-grid">
+  <div class="field"><label for="clienteNombre">Nombre del cliente</label><input id="clienteNombre" required placeholder="Nombre completo"></div>
+  <div class="field"><label for="clienteTelefono">Teléfono</label><input id="clienteTelefono" required placeholder="Número de contacto"></div>
+  <div class="field"><label for="clienteCorreo">Correo electrónico</label><input id="clienteCorreo" type="email" placeholder="Correo opcional"></div>
+ </div><button>Guardar cliente</button></form></div>
+ <div class="panel"><h3>Clientes registrados</h3><div class="table-wrap"><table><thead><tr><th>Nombre</th><th>Teléfono</th><th>Correo</th><th>Acción</th></tr></thead><tbody id="tablaClientes"></tbody></table></div></div>
+</section>
+<section class="page" id="productos">
+ <h2 class="section-title">🍰 Catálogo de productos</h2><p>Estos son los postres disponibles en Pequeñas Tentaciones.</p><div class="product-grid" id="catalogo"></div>
+</section>
+
+<section class="page" id="pedidos">
+ <h2 class="section-title">📝 Registro de pedidos</h2>
+ <div class="panel">
+  <div class="hint"><b>Indicaciones:</b><br>1. Escribe el nombre del cliente.<br>2. Selecciona el postre solicitado.<br>3. Indica cantidad y fecha de entrega.<br>4. Agrega detalles especiales.<br>5. Presiona “Registrar pedido”.</div><br>
+  <form id="formPedido"><div class="form-grid">
+   <div class="field"><label for="pedidoCliente">Nombre del cliente</label><input id="pedidoCliente" required placeholder="Nombre del cliente"></div>
+   <div class="field"><label for="pedidoProducto">Producto solicitado</label><select id="pedidoProducto" required><option value="">Selecciona un postre</option><option>Pastel de chocolate</option><option>Pastel de vainilla</option><option>Pastel de tres leches</option><option>Gelatina</option><option>Tarta</option><option>Cupcakes</option><option>Flan</option></select></div>
+   <div class="field"><label for="pedidoCantidad">Cantidad</label><input id="pedidoCantidad" type="number" min="1" required placeholder="Ej. 1"></div>
+   <div class="field"><label for="pedidoFecha">Fecha de entrega</label><input id="pedidoFecha" type="date" required></div>
+   <div class="field"><label for="pedidoPrecio">Precio total (MXN)</label><input id="pedidoPrecio" type="number" min="0" step="0.01" placeholder="Ej. 350"></div>
+   <div class="field"><label for="pedidoDetalles">Detalles del pedido</label><textarea id="pedidoDetalles" placeholder="Decoración, dedicatoria, tamaño, sabor..."></textarea></div>
+  </div><button>Registrar pedido</button></form>
+ </div>
+<div class="panel"><h3>Buscar pedidos</h3><input id="buscarPedido" placeholder="Escribe el nombre del cliente o producto..."></div>
+ <div class="panel"><h3>Pedidos registrados</h3><div class="table-wrap"><table><thead><tr><th>Cliente</th><th>Producto</th><th>Cantidad</th><th>Fecha</th><th>Total</th><th>Estado</th><th>Acción</th></tr></thead><tbody id="tablaPedidos"></tbody></table></div></div>
+</section>
+
+<section class="page" id="entregas">
+ <h2 class="section-title">🚚 Control de entregas</h2><div class="panel"><p>Consulta los pedidos y actualiza su estado durante el proceso de entrega.</p><div class="table-wrap"><table><thead><tr><th>Cliente</th><th>Producto</th><th>Fecha</th><th>Estado</th><th>Actualizar</th></tr></thead><tbody id="tablaEntregas"></tbody></table></div></div>
+</section>
+
+<section class="page" id="proceso">
+ <h2 class="section-title">⚙️ Proceso productivo</h2>
+ <div class="panel"><h3>¿Qué es?</h3><p>Es el conjunto de actividades que transforma materias primas, recursos y trabajo en un producto terminado. En Pequeñas Tentaciones comienza al recibir el pedido y termina con la entrega al cliente.</p></div>
+ <div class="panel"><h3>Etapas del proceso</h3><div class="steps">
+  <div class="step">📋<b>1. Pedido</b><small>Se reciben los datos del cliente.</small></div><div class="step">🥚<b>2. Ingredientes</b><small>Se revisan las materias primas.</small></div><div class="step">🥣<b>3. Preparación</b><small>Se pesan y mezclan ingredientes.</small></div><div class="step">🔥<b>4. Elaboración</b><small>Se hornea o prepara el postre.</small></div><div class="step">🎨<b>5. Decoración</b><small>Se agregan los acabados solicitados.</small></div><div class="step">🔍<b>6. Calidad</b><small>Se revisa la presentación.</small></div><div class="step">🎁<b>7. Empaque</b><small>Se prepara para entregar.</small></div><div class="step">🚚<b>8. Entrega</b><small>Se entrega al cliente.</small></div>
+ </div></div>
+<div class="panel"><h3>Diagrama de flujo</h3><div class="diagram"><div class="node">Inicio</div><span class="arrow">→</span><div class="node">Recibir pedido</div><span class="arrow">→</span><div class="node">Revisar ingredientes</div><span class="arrow">→</span><div class="node">Preparar postre</div></div><div class="diagram"><div class="node">Elaborar</div><span class="arrow">→</span><div class="node">Decorar</div><span class="arrow">→</span><div class="node">Revisar calidad</div><span class="arrow">→</span><div class="node">Empacar y entregar</div><span class="arrow">→</span><div class="node">Fin</div></div><p class="hint">Este diagrama representa la secuencia general de actividades. También puedes reproducirlo a mano como evidencia.</p></div>
+ <div class="panel"><h3>Entradas, recursos y salidas</h3><div class="info-grid"><div class="info"><h3>📥 Entradas</h3><p>Harina, azúcar, huevos, leche, chocolate, frutas, gelatina y pedidos.</p></div><div class="info"><h3>🛠️ Recursos</h3><p>Horno, batidora, moldes, refrigerador, utensilios, personal y sistema web.</p></div><div class="info"><h3>📤 Salidas</h3><p>Pasteles, gelatinas, tartas, cupcakes y flanes listos para entregar.</p></div></div><p><b>Problemas posibles:</b> falta de ingredientes, errores en pedidos, retrasos y desperdicio.</p><p><b>Meta:</b> organizar el trabajo, reducir errores y mejorar la atención.</p></div>
+</section>
+<section class="page" id="produccion">
+ <h2 class="section-title">📋 Control de producción</h2>
+ <div class="panel"><form id="formProduccion"><div class="form-grid">
+  <div class="field"><label for="produccionProducto">Producto elaborado</label><select id="produccionProducto" required><option value="">Selecciona producto</option><option>Pastel de chocolate</option><option>Pastel de vainilla</option><option>Pastel de tres leches</option><option>Gelatina</option><option>Tarta</option><option>Cupcakes</option><option>Flan</option></select></div>
+  <div class="field"><label for="produccionCantidad">Cantidad elaborada</label><input id="produccionCantidad" type="number" min="1" required></div>
+  <div class="field"><label for="produccionFecha">Fecha</label><input id="produccionFecha" type="date" required></div>
+  <div class="field"><label for="produccionNota">Observaciones</label><input id="produccionNota" placeholder="Observaciones"></div>
+ </div><button>Guardar producción</button></form></div>
+ <div class="panel"><h3>Historial de producción</h3><div class="table-wrap"><table><thead><tr><th>Producto</th><th>Cantidad</th><th>Fecha</th><th>Observaciones</th></tr></thead><tbody id="tablaProduccion"></tbody></table></div></div>
+</section>
+<section class="page" id="redes">
+ <h2 class="section-title">🌐 Servicios de red: DNS, DHCP, FTP y SFTP</h2>
+ <div class="panel"><h3>DNS</h3><p>El DNS (Sistema de Nombres de Dominio) traduce nombres de dominio en direcciones IP para localizar equipos y servicios de una red. En el negocio permitiría acceder al sistema mediante un nombre local.</p><h3>DHCP</h3><p>El DHCP asigna automáticamente direcciones IP y otros datos de configuración a los dispositivos conectados. Facilita la administración y ayuda a evitar direcciones duplicadas.</p><h3>FTP</h3><p>FTP permite transferir archivos entre un equipo cliente y un servidor. No cifra la información de forma predeterminada.</p><h3>SFTP</h3><p>SFTP transfiere archivos mediante SSH y cifra la comunicación para proteger la información.</p></div>
+ <div class="panel"><h3>Propuesta de configuración de red local</h3><div class="info-grid"><div class="info"><b>Router</b><p>192.168.10.1</p></div><div class="info"><b>Servidor</b><p>192.168.10.10</p></div><div class="info"><b>Máscara</b><p>255.255.255.0</p></div><div class="info"><b>Rango DHCP</b><p>192.168.10.100 – 192.168.10.150</p></div><div class="info"><b>Dominio local propuesto</b><p>pedidos.pasteleria.lan</p></div></div><p class="hint">Son valores de ejemplo para el proyecto. Para que funcionen realmente, DNS y DHCP deben configurarse en un router o servidor compatible. El dominio propuesto es de uso local y no está publicado en Internet.</p></div>
+ <div class="panel"><h3>Diagrama de red propuesto</h3><div class="diagram"><div class="node">🌐 Internet</div><span class="arrow">↓</span><div class="node">📡 Router<br>192.168.10.1</div></div><div class="diagram"><span class="arrow">↓</span></div><div class="diagram"><div class="node">🖥️ Servidor<br>192.168.10.10</div><div class="node">💻 Administración<br>IP automática</div><div class="node">📱 Dispositivos<br>IP automática</div></div><p class="hint">El router conecta los dispositivos; el servidor puede alojar servicios y DHCP asigna direcciones a los equipos clientes. Es una propuesta, no una red ya instalada.</p></div>
+ <div class="panel"><h3>Justificación</h3><p>DNS facilita el acceso al sistema mediante un nombre y DHCP simplifica la conexión de los equipos. SFTP es preferible para transferir documentos que requieren protección.</p></div>
+</section>
+<section class="page" id="audio">
+ <h2 class="section-title">🎧 Audio de entrevista</h2>
+ <div class="panel">
+  <h3>Entrevista de Pequeñas Tentaciones</h3>
+  <p>Escucha la entrevista realizada para conocer cómo se organiza el negocio, cómo se reciben los pedidos y qué dificultades se presentan durante la elaboración y entrega de los postres.</p>
+  <audio controls preload="metadata">
+   <source src="WhatsApp Audio 2026-12-01 at 9.00.56 PM.aac" type="audio/mpeg">
+   Tu navegador no puede reproducir este audio.
+  </audio>
+  <p class="hint">Sube la página y esa carpeta juntas al servidor donde publiques tu sitio.</p>
+ </div>
+</section>
+
+<section class="page" id="juegos">
+ <h2 class="section-title">🎮 Zona divertida</h2>
+ <div class="panel"><h3>🍰 Adivina el postre</h3><p id="preguntaJuego">Soy frío, dulce y puedo tener muchos sabores. ¿Qué soy?</p><div class="form-grid"><button type="button" onclick="respuestaJuego('gelatina')">Gelatina</button><button type="button" onclick="respuestaJuego('pastel')">Pastel</button><button type="button" onclick="respuestaJuego('flan')">Flan</button></div><p id="resultadoJuego"></p><button type="button" onclick="nuevaPregunta()">Otra pregunta</button></div>
+ <div class="panel"><h3>🧠 Mini reto de repostería</h3><p>¿Qué herramienta se utiliza para batir los ingredientes?</p><button type="button" onclick="reto('batidora')">Batidora</button><button type="button" onclick="reto('horno')">Horno</button><button type="button" onclick="reto('molde')">Molde</button><p id="resultadoReto"></p></div>
+</section>
+<section class="page" id="reportes">
+ <h2 class="section-title">📊 Reportes</h2><div class="cards"><div class="card">Clientes registrados<div class="number" id="reporteClientes">0</div></div><div class="card">Pedidos registrados<div class="number" id="reportePedidos">0</div></div><div class="card">Ventas registradas<div class="number" id="reporteVentas">$0</div></div></div>
+ <div class="panel"><h3>Exportar información</h3><p>Descarga un archivo CSV con los pedidos registrados.</p><button type="button" onclick="exportarCSV()">Descargar reporte de pedidos</button> <button type="button" onclick="window.print()">Imprimir página</button></div>
+</section>
+
+<section class="page" id="conclusiones">
+ <h2 class="section-title">💗 Análisis y conclusiones</h2><div class="panel"><h3>Impacto del sistema</h3><p>El sistema permite organizar clientes, registrar pedidos y llevar un control básico de producción. Esto facilita el trabajo administrativo de Pequeñas Tentaciones.</p><h3>Problemas que pueden presentarse</h3><p>Puede haber errores al registrar información, pérdida de datos o dificultades para actualizar los pedidos. Para reducirlos se utilizan formularios y validaciones.</p><h3>Importancia de la digitalización</h3><p>La digitalización ayuda a mejorar la eficiencia, el control, la calidad del servicio y la organización de un negocio.</p><h3>Conclusión</h3><p>La implementación de este sistema demuestra cómo la tecnología puede apoyar un proceso productivo, facilitar la administración y mejorar la atención al cliente.</p><p class="hint">Los registros de esta demostración se guardan en el almacenamiento local del navegador. No es una base de datos compartida ni un servidor.</p></div>
+</section>
+<footer>Pequeñas Tentaciones · Administración interna · Hecho con cariño 🧁</footer>
+</main>
+</div>
+<script>
+const productos=[
+ {nombre:"Pastel de chocolate",emoji:"🍫",descripcion:"Suave pastel con sabor intenso a chocolate."},
+ {nombre:"Pastel de vainilla",emoji:"🍰",descripcion:"Clásico pastel de vainilla."},
+ {nombre:"Pastel de tres leches",emoji:"🥛",descripcion:"Pastel húmedo con mezcla de tres leches."},
+ {nombre:"Gelatina",emoji:"🍮",descripcion:"Postre fresco y de distintos sabores."},
+ {nombre:"Tarta",emoji:"🥧",descripcion:"Base crujiente con relleno dulce."},
+ {nombre:"Cupcakes",emoji:"🧁",descripcion:"Pequeños pastelitos decorados."},
+ {nombre:"Flan",emoji:"🍮",descripcion:"Postre cremoso con caramelo."}
+];
+const $=id=>document.getElementById(id);
+const leer=clave=>{try{return JSON.parse(localStorage.getItem(clave)||"[]")}catch(e){return []}};
+const guardar=(clave,datos)=>localStorage.setItem(clave,JSON.stringify(datos));
+let clientes=leer("pt_clientes"),pedidos=leer("pt_pedidos"),producciones=leer("pt_producciones");
+
+function escapar(texto){return String(texto??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function fechaBonita(fecha){if(!fecha)return "";const [y,m,d]=fecha.split("-");return `${d}/${m}/${y}`;}
+
+document.querySelectorAll(".menu button").forEach(b=>b.addEventListener("click",()=>{
+ document.querySelectorAll(".menu button").forEach(x=>x.classList.remove("active"));
+ document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));
+ b.classList.add("active");$(b.dataset.page).classList.add("active");actualizar();
+}));
+function mostrarCatalogo(){
+ $("catalogo").innerHTML=productos.map(p=>`<div class="product"><div class="emoji">${p.emoji}</div><h3>${p.nombre}</h3><p>${p.descripcion}</p></div>`).join("");
+}
+$("formCliente").addEventListener("submit",e=>{
+ e.preventDefault();
+ clientes.push({id:Date.now(),nombre:$("clienteNombre").value.trim(),telefono:$("clienteTelefono").value.trim(),correo:$("clienteCorreo").value.trim()});
+ guardar("pt_clientes",clientes);e.target.reset();actualizar();alert("Cliente guardado correctamente.");
+});
+function eliminarCliente(id){if(!confirm("¿Eliminar este cliente?"))return;clientes=clientes.filter(c=>c.id!==id);guardar("pt_clientes",clientes);actualizar();}
+function renderClientes(){
+ $("tablaClientes").innerHTML=clientes.length?clientes.map(c=>`<tr><td>${escapar(c.nombre)}</td><td>${escapar(c.telefono)}</td><td>${escapar(c.correo||"—")}</td><td><button class="small-btn danger" onclick="eliminarCliente(${c.id})">Eliminar</button></td></tr>`).join(""):`<tr><td colspan="4" class="empty">Aún no hay clientes registrados.</td></tr>`;
+}
+$("formPedido").addEventListener("submit",e=>{
+ e.preventDefault();
+ pedidos.push({id:Date.now(),cliente:$("pedidoCliente").value.trim(),producto:$("pedidoProducto").value,cantidad:Number($("pedidoCantidad").value),fecha:$("pedidoFecha").value,precio:Number($("pedidoPrecio").value)||0,detalles:$("pedidoDetalles").value.trim(),estado:"Pendiente"});
+ guardar("pt_pedidos",pedidos);e.target.reset();actualizar();alert("Pedido registrado correctamente.");
+});
+function eliminarPedido(id){if(!confirm("¿Eliminar este pedido?"))return;pedidos=pedidos.filter(p=>p.id!==id);guardar("pt_pedidos",pedidos);actualizar();}
+function cambiarEstado(id,estado){pedidos=pedidos.map(p=>p.id===id?{...p,estado}:p);guardar("pt_pedidos",pedidos);actualizar();}
+function renderPedidos(){
+ const filtro=($("buscarPedido").value||"").toLowerCase();
+ const lista=pedidos.filter(p=>(p.cliente+" "+p.producto).toLowerCase().includes(filtro));
+ $("tablaPedidos").innerHTML=lista.length?lista.map(p=>`<tr><td>${escapar(p.cliente)}</td><td>${escapar(p.producto)}</td><td>${p.cantidad}</td><td>${fechaBonita(p.fecha)}</td><td>$${p.precio.toFixed(2)}</td><td><span class="tag">${escapar(p.estado)}</span></td><td><button class="small-btn danger" onclick="eliminarPedido(${p.id})">Eliminar</button></td></tr>`).join(""):`<tr><td colspan="7" class="empty">No hay pedidos que mostrar.</td></tr>`;
+ $("tablaEntregas").innerHTML=pedidos.length?pedidos.map(p=>`<tr><td>${escapar(p.cliente)}</td><td>${escapar(p.producto)}</td><td>${fechaBonita(p.fecha)}</td><td><span class="tag">${escapar(p.estado)}</span></td><td><select aria-label="Estado del pedido" onchange="cambiarEstado(${p.id},this.value)"><option ${p.estado==="Pendiente"?"selected":""}>Pendiente</option><option ${p.estado==="En preparación"?"selected":""}>En preparación</option><option ${p.estado==="Listo"?"selected":""}>Listo</option><option ${p.estado==="Entregado"?"selected":""}>Entregado</option></select></td></tr>`).join(""):`<tr><td colspan="5" class="empty">Aún no hay pedidos registrados.</td></tr>`;
+}
+$("buscarPedido").addEventListener("input",renderPedidos);
+$("formProduccion").addEventListener("submit",e=>{
+ e.preventDefault();producciones.push({producto:$("produccionProducto").value,cantidad:Number($("produccionCantidad").value),fecha:$("produccionFecha").value,nota:$("produccionNota").value.trim()});
+guardar("pt_producciones",producciones);e.target.reset();actualizar();alert("Registro de producción guardado.");
+});
+function renderProduccion(){
+ $("tablaProduccion").innerHTML=producciones.length?producciones.map(p=>`<tr><td>${escapar(p.producto)}</td><td>${p.cantidad}</td><td>${fechaBonita(p.fecha)}</td><td>${escapar(p.nota||"—")}</td></tr>`).join(""):`<tr><td colspan="4" class="empty">Aún no hay registros de producción.</td></tr>`;
+}
+function actualizar(){
+ $("totalClientes").textContent=clientes.length;$("totalPedidos").textContent=pedidos.length;$("totalProductos").textContent=productos.length;
+ $("totalPendientes").textContent=pedidos.filter(p=>p.estado!=="Entregado").length;
+ $("reporteClientes").textContent=clientes.length;$("reportePedidos").textContent=pedidos.length;
+ $("reporteVentas").textContent="$"+pedidos.reduce((s,p)=>s+p.precio,0).toFixed(2);
+ renderClientes();renderPedidos();renderProduccion();
+}
+function respuestaJuego(r){$("resultadoJuego").textContent=r==="gelatina"?"¡Correcto! 🎉":"Inténtalo de nuevo. ¡Tú puedes!";}
+function nuevaPregunta(){$("preguntaJuego").textContent="Soy un postre cremoso, normalmente tengo caramelo. ¿Qué soy?";$("resultadoJuego").textContent="";document.querySelectorAll("#juegos .form-grid button").forEach((b,i)=>b.textContent=["Gelatina","Pastel","Flan"][i]);}
+function reto(r){$("resultadoReto").textContent=r==="batidora"?"¡Muy bien! La batidora sirve para mezclar los ingredientes.":"No exactamente. La respuesta correcta es batidora.";}
+function exportarCSV(){
+ const filas=[["Cliente","Producto","Cantidad","Fecha de entrega","Total MXN","Estado","Detalles"],...pedidos.map(p=>[p.cliente,p.producto,p.cantidad,p.fecha,p.precio,p.estado,p.detalles])];
+ const csv=filas.map(f=>f.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\n");
+ const blob=new Blob(["\uFEFF"+csv],{type:"text/csv;charset=utf-8;"}),url=URL.createObjectURL(blob),a=document.createElement("a");
+ a.href=url;a.download="reporte-pedidos-pequenas-tentaciones.csv";a.click();URL.revokeObjectURL(url);
+}
+$("fecha").textContent=new Date().toLocaleDateString("es-MX",{weekday:"long",year:"numeric",month:"long",day:"numeric"});
+mostrarCatalogo();actualizar();
+</script>
+</body>
+</html>
